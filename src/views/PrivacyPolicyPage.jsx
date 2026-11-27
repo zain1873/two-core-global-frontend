@@ -159,7 +159,7 @@ function PrivacyPolicyPage() {
               If you have any questions or requests regarding this Privacy Policy or your personal data,
               please get in touch with our team.
             </p>
-            <a className="legal-contact-btn" href="mailto:twocoreglobal@gmail.com">
+            <a className="legal-contact-btn" href="mailto:hello@twocoreglobal.com">
               Contact Us →
             </a>
           </div>

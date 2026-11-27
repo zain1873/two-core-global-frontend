@@ -162,10 +162,10 @@ export default function Navbar() {
 
             <NavLink
               to="/custom-software"
-              className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+              className={({ isActive }) => `nav-link nav-link--highlight ${isActive ? "active" : ""}`}
               onClick={closeAll}
             >
-              Custom Software
+              Book a Call
             </NavLink>
           </div>
 
@@ -242,10 +242,10 @@ export default function Navbar() {
 
         <NavLink
           to="/custom-software"
-          className={({ isActive }) => `mobile-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `mobile-link mobile-link--highlight ${isActive ? "active" : ""}`}
           onClick={closeAll}
         >
-          Custom Software
+          Book a Call
         </NavLink>
 
         <Link to="/contact" className="mobile-cta" onClick={closeAll}>

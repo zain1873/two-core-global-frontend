@@ -158,7 +158,7 @@ function TermsPage() {
               If you have any questions about these Terms &amp; Conditions, please reach out and our team
               will be happy to help.
             </p>
-            <a className="legal-contact-btn" href="mailto:twocoreglobal@gmail.com">
+            <a className="legal-contact-btn" href="mailto:hello@twocoreglobal.com">
               Contact Us →
             </a>
           </div>

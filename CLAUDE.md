@@ -1,6 +1,6 @@
 # Two Core Global — Project Guide
 
-Marketing/agency website for **Two Core Global**. Migrated from a CRA (react-router) app to **Next.js 14 App Router**. Contact email: `twocoreglobal@gmail.com`.
+Marketing/agency website for **Two Core Global**. Migrated from a CRA (react-router) app to **Next.js 14 App Router**. Contact email: `hello@twocoreglobal.com`.
 
 ## Stack
 - **Next.js 14.2** (App Router), **React 18**

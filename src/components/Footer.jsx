@@ -2,8 +2,11 @@
 
 import React from "react";
 import { Link } from "@/lib/link";
+import { SiUpwork } from "react-icons/si";
 import "../css/footer.css";
 const logo = "/assets/nav-logo.png";
+
+const UPWORK_URL = "https://www.upwork.com/agencies/2087478049015875210/";
 
 const FacebookIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -48,6 +51,9 @@ const Footer = () => {
             </a>
             <a href="https://www.linkedin.com/company/twocoreglobal/" target="_blank" rel="noopener noreferrer" className="footer__social-icon" aria-label="LinkedIn">
               <LinkedInIcon />
+            </a>
+            <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer" className="footer__social-icon" aria-label="Upwork">
+              <SiUpwork size={18} aria-hidden="true" />
             </a>
           </div>
         </div>

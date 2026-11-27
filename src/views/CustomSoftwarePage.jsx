@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/Footer";
 import Breadcrumb from "../components/Breadcrumb";
@@ -14,15 +14,9 @@ import {
   CheckCircle2, Mail, Clock, MessageSquare,
 } from "lucide-react";
 
-/* ── Section ids (used by the in-page nav + CTAs) ── */
-const SECTION_NAV = [
-  { id: "our-work", label: "Our work" },
-  { id: "businesses", label: "For businesses" },
-  { id: "studios", label: "For studios and agencies" },
-];
+/* ── Section ids (used by the in-page CTAs) ── */
 const BOOK_ID = "book-a-call";
 const CALENDLY_URL = "https://calendly.com/ayeshaamin";
-const OBSERVED_IDS = ["businesses", "our-work", "studios", "process", BOOK_ID];
 
 /* Main site navbar height (src/css/navbar.css: 74px + 1px border) */
 const MAIN_NAV_H = 75;
@@ -135,13 +129,11 @@ function scrollToSection(id) {
   const el = document.getElementById(id);
   if (!el) return;
 
-  const subnav = document.querySelector(".cs-subnav");
-  const subnavH = subnav ? subnav.offsetHeight : 0;
   const targetY = el.getBoundingClientRect().top + window.scrollY;
   // Scrolling down past the first viewport hides the main navbar,
-  // scrolling up reveals it — offset for whichever bars will be visible.
+  // scrolling up reveals it — only offset for it when it will be visible.
   const mainNavHidden = targetY > window.scrollY && targetY >= window.innerHeight;
-  const offset = subnavH + (mainNavHidden ? 0 : MAIN_NAV_H) + 12;
+  const offset = (mainNavHidden ? 0 : MAIN_NAV_H) + 12;
 
   window.scrollTo({ top: Math.max(targetY - offset, 0), behavior: "smooth" });
   window.history.replaceState(null, "", `#${id}`);
@@ -163,77 +155,11 @@ function SectionLink({ id, className, children, ...props }) {
   );
 }
 
-/* ── In-page sticky nav ── */
-function SectionNav() {
-  const [shifted, setShifted] = useState(false);
-  const [active, setActive] = useState("");
-  const lastY = useRef(0);
-
-  // Mirror the main Navbar's hide-on-scroll logic so this bar
-  // slides up into its place when it hides.
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y < window.innerHeight) setShifted(false);
-      else setShifted(y > lastY.current);
-      lastY.current = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Highlight the link for the section currently in view
-  useEffect(() => {
-    const els = OBSERVED_IDS.map((id) => document.getElementById(id)).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          } else if (entry.target.id === OBSERVED_IDS[0] && entry.boundingClientRect.top > 0) {
-            // scrolled back up into the hero — nothing active
-            setActive("");
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className={`cs-subnav ${shifted ? "cs-subnav--shifted" : ""}`}>
-      <div className="cs-subnav-inner">
-        <span className="cs-subnav-brand">
-          <span className="cs-dot" />
-          Two Core Global
-        </span>
-        <nav className="cs-subnav-links" aria-label="Page sections">
-          {SECTION_NAV.map(({ id, label }) => (
-            <SectionLink
-              key={id}
-              id={id}
-              className={`cs-subnav-link ${active === id ? "is-active" : ""}`}
-            >
-              {label}
-            </SectionLink>
-          ))}
-        </nav>
-        <SectionLink id={BOOK_ID} className="cs-subnav-cta">
-          Book a call
-        </SectionLink>
-      </div>
-    </div>
-  );
-}
-
 /* ── Page ── */
 export default function CustomSoftwarePage() {
   return (
     <div className="cs-page">
       <Navbar />
-      <SectionNav />
 
       {/* ═════════ HERO ═════════ */}
       <section className="cs-hero">
@@ -485,9 +411,9 @@ export default function CustomSoftwarePage() {
               >
                 Book a call <ArrowRight size={18} />
               </a>
-              <a href="mailto:twocoreglobal@gmail.com" className="cs-book-mail">
+              <a href="mailto:hello@twocoreglobal.com" className="cs-book-mail">
                 <Mail size={18} strokeWidth={1.8} />
-                twocoreglobal@gmail.com
+                hello@twocoreglobal.com
               </a>
             </div>
           </div>

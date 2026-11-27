@@ -501,6 +501,19 @@ transform: translateY(0);
   line-height: 1.65;
 }
 
+/* Tighter desktop nav on smaller laptops so the centered links
+   don't run into the logo / CTA */
+@media (max-width: 1366px) {
+  .nav-link { font-size: 16px; padding: 4px 0.7rem; }
+  .services-btn-active { padding: 0.4rem 0.8rem; }
+}
+
+@media (max-width: 1180px) {
+  .nav-link { font-size: 14px; padding: 4px 0.5rem; }
+  .services-btn-active { padding: 0.4rem 0.6rem; }
+  .logo { width: 140px; height: 50px; }
+}
+
 @media (max-width: 768px) {
   .desktop-nav { display: none; }
   .cta-btn { display: none; }

@@ -183,6 +183,22 @@ export const routes = [
     priority: 0.8,
   },
   {
+    path: "/custom-software",
+    file: "CustomSoftwarePage",
+    title: "Custom Software Development | Web Apps, Integrations & AI | Two Core Global",
+    description:
+      "Software that replaces your manual work. Custom web apps, integrations and AI workflows for growing businesses, plus white-label development for design studios and agencies.",
+    keywords: [
+      "custom software development",
+      "custom web apps",
+      "business automation",
+      "AI workflows",
+      "white-label development",
+      "development partner for agencies",
+    ],
+    priority: 0.8,
+  },
+  {
     path: "/video-production",
     file: "VideoProductionPage",
     title: "Video Production & Motion Graphics | Two Core Global",

@@ -159,6 +159,14 @@ export default function Navbar() {
             >
               Portfolio
             </NavLink>
+
+            <NavLink
+              to="/custom-software"
+              className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+              onClick={closeAll}
+            >
+              Custom Software
+            </NavLink>
           </div>
 
           <Link to="/contact" className="cta-btn" onClick={closeAll}>
@@ -230,6 +238,14 @@ export default function Navbar() {
           onClick={closeAll}
         >
           Portfolio
+        </NavLink>
+
+        <NavLink
+          to="/custom-software"
+          className={({ isActive }) => `mobile-link ${isActive ? "active" : ""}`}
+          onClick={closeAll}
+        >
+          Custom Software
         </NavLink>
 
         <Link to="/contact" className="mobile-cta" onClick={closeAll}>
